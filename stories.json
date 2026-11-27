@@ -1,1 +1,432 @@
-{"also":[{"n":14,"place":"SUVA","region":"OCEANIA","source":"FIJI MFA","text":"Fiji-Australia alliance enters into force"},{"n":15,"place":"RIYADH","region":"MIDDLE EAST","source":"GULF NEWS","text":"Saudi defences down two Houthi missiles over Riyadh"},{"n":16,"place":"DUBAI","region":"MIDDLE EAST","source":"REUTERS","text":"FlyDubai to resume Tel Aviv flights on 3 Dec","time_utc":"16:05"},{"n":17,"place":"CAIRO","region":"MIDDLE EAST","source":"REUTERS","text":"Cairo tanker-fire driver held; final toll 31 dead, 26 hurt"},{"n":18,"place":"ITURI","region":"AFRICA","source":"UN NEWS","text":"DRC Ebola cases pass 12,021; deaths near 6,000"},{"n":19,"place":"BISSAU","region":"AFRICA","source":"REUTERS","text":"Guinea-Bissau junta delays elections to November 2028","time_utc":"17:13"},{"n":20,"place":"YANGON","region":"ASIA","source":"REUTERS · DAILY STAR","text":"Myanmar won't comply with 'inappropriate' ICJ orders"},{"n":21,"place":"PORT-AU-PRINCE","region":"AMERICAS","source":"UN NEWS","text":"4.9m Haitians face growing health needs, WHO warns"},{"n":22,"place":"BERLIN","region":"EUROPE","source":"REUTERS","text":"AfD's Weidel rebukes plan for Putin-envoy gas talks"},{"n":23,"place":"LONDON","region":"EUROPE","source":"AP","text":"UK confirms exit clause in new EU trade deal"},{"n":24,"place":"LONDON","region":"EUROPE","source":"REUTERS","text":"UK net migration falls to 77,000, lowest since 1997"},{"n":25,"place":"GENEVA","region":"GLOBAL","source":"UN NEWS","text":"UN: seaborne trade to stall at zero growth in 2026"},{"n":26,"place":"HAMAOKA","region":"ASIA","source":"REUTERS","text":"Chubu Electric penalises 13 over seismic data fraud","time_utc":"12:07"},{"n":27,"place":"BEIJING","region":"ASIA","source":"REUTERS","text":"China tells Japan to stop stirring South China Sea trouble","time_utc":"17:34"},{"n":28,"place":"PYONGYANG","region":"ASIA","source":"KOREA TIMES · KOREA HERALD","text":"Kim orders wider tactical nuclear deployment","time_utc":"01:19"},{"n":29,"place":"MEXICO CITY","region":"AMERICAS","source":"AP","text":"Sheinbaum rejects DEA's Sinaloa tip lines","time_utc":"21:16"},{"n":30,"place":"NEW YORK","region":"AMERICAS","source":"USA TODAY","text":"Thanksgiving flights: 2,295 delays, 1,207 cancellations"},{"n":31,"place":"MIDDLETOWN","region":"AMERICAS","source":"REUTERS · CNA","text":"Iowa lead-azide blast 'huge success'; EPA: no lead"},{"n":32,"place":"NEW YORK","region":"AMERICAS","source":"THE HINDU BUSINESS LINE","text":"Nasdaq 100 briefly 20% off peak; ends down 0.62%"},{"n":33,"place":"FRANKFURT","region":"EUROPE","source":"REUTERS","text":"European stocks jump; STOXX 600 up 1.75% to 636.98"},{"n":34,"place":"LONDON","region":"EUROPE","source":"BANK OF ENGLAND","text":"Bank of England warns hyperscaler exposure tops $4tn"},{"n":35,"place":"SANTA CLARA","region":"AMERICAS","source":"FINANCIAL TIMES","text":"Nvidia halts AI server shipments to four SE Asian nations","time_utc":"07:30"},{"n":36,"place":"LONDON","region":"EUROPE","source":"DOW JONES","text":"Brent settles at $96.57, up 2.07%","time_utc":"20:10"},{"n":37,"place":"SEOUL","region":"ASIA","source":"AP","text":"Kospi steadies at 4,711 after Bank of Korea hike"}],"date":"Thursday 26 November 2026","datecheck":"All stories happened or were first reported Thu 26 Nov 2026. Borderline: tariffs announced Wed 25 Nov, reported Thu; Macy's decided Wed; Iowa blast Wed, reported Thu; Nasdaq fell Wed, reported Thu (market shut); Kyiv strikes overnight 25-26 (toll Thu); Kim tour Wed (KCNA Thu); Cairo fire Wed (arrest Thu).","eight":[{"art":"city","headline":"Trump unveils tariffs on 14 partners","n":1,"place":"WASHINGTON"},{"art":"rocket","headline":"Israeli strikes kill 10 in Gaza","n":2,"place":"GAZA"},{"art":"fire","headline":"Houthis hit Aramco refinery","n":3,"place":"JAZAN"},{"art":"chart","headline":"Bank of Korea hikes to 3.25%","n":4,"place":"SEOUL"},{"art":"rocket","headline":"Iranian drones kill two Italians in Kuwait","n":6,"place":"KUWAIT CITY"},{"art":"tower","headline":"Missiles hit Kyiv mall","n":7,"place":"KYIV"},{"art":"tower","headline":"Blast at Bangkok refinery","n":10,"place":"BANGKOK"},{"art":"city","headline":"Macy's 100th parade postponed","n":13,"place":"NEW YORK"}],"excluded":["Shenzhou-24 launch (25 Nov)","KOSPI -6.2% crash (25 Nov)","Birthright citizenship order blocked (25 Nov)","Nigeria reprisal killings, 30 dead (24 Nov)","SpaceX FCC nod for 1m satellites (25 Nov)","US alert: leave Iran now (24 Nov)","Savasleyka airbase strike (24-25 Nov)","Laser shoots down drone, first use (25 Nov)","UNSC Gaza resolution 2803 (17 Nov)"],"main":[{"art":"port","body":"Washington proposed new Section 301 tariffs on 14 partners, China facing 20%, or 40% if the truce lapses on 10 January. Nothing takes effect before a 25 January hearing.","headline":"TRUMP UNVEILS TARIFFS ON 14 PARTNERS","lat":38.9,"lon":-77.04,"n":1,"place":"WASHINGTON","region":"AMERICAS","source":"REUTERS · AL JAZEERA"},{"art":"rocket","body":"Strikes overnight and on Thursday killed at least 10 people, including Hamas deputy education minister Khaled Abu Nada in Deir al-Balah. Netanyahu said about 80 Hamas fighters have been killed in the past month.","headline":"ISRAELI STRIKES KILL 10 IN GAZA","lat":31.42,"lon":34.35,"n":2,"place":"GAZA","region":"MIDDLE EAST","source":"AP · ARAB NEWS","time_utc":"09:46"},{"art":"fire","body":"Houthis attacked Aramco's Jazan refinery, killing a Nepali worker and partly shutting the 400,000-barrel-a-day plant. The Saudi-led coalition then destroyed a Houthi missile launcher in Hodeidah.","headline":"HOUTHIS HIT ARAMCO'S JAZAN REFINERY","lat":16.89,"lon":42.55,"n":3,"place":"JAZAN","region":"MIDDLE EAST","source":"REUTERS · GULF NEWS"}],"medium":[{"art":"chart","body":"The Bank of Korea raised its base rate a quarter point to 3.25% on a 5-2 vote, citing inflation above target and strong AI-chip-led growth, and lifted its 2027 growth forecast to 4.1%.","headline":"Bank of Korea hikes rate to 3.25%","lat":37.57,"lon":126.98,"n":4,"place":"SEOUL","region":"ASIA","source":"BANK OF KOREA · REUTERS"},{"art":"court","body":"De Cos beat Dutch rival Klaas Knot; Laurence Boone takes markets and Markus Brunnermeier becomes chief economist.","headline":"ECB picks Spain's de Cos as next chief","lat":50.85,"lon":4.35,"n":5,"place":"BRUSSELS","region":"EUROPE","source":"REUTERS · LE MONDE"},{"art":"rocket","body":"Two Italian technicians were killed when Iranian drones hit an air-defence station in Kuwait; a Kuwaiti and a Pakistani were hurt by debris. Tehran did not immediately respond.","headline":"Iranian drones kill two Italians in Kuwait","lat":29.38,"lon":47.98,"n":6,"place":"KUWAIT CITY","region":"MIDDLE EAST","source":"REUTERS"},{"art":"fire","body":"Russia struck Kyiv with ballistic missiles overnight, hitting a shopping centre and two buildings east of the Dnipro. Seven people were hurt, two seriously; 113 drones were launched.","headline":"Russian missiles hit Kyiv mall; seven wounded","lat":50.45,"lon":30.52,"n":7,"place":"KYIV","region":"EUROPE","source":"REUTERS","time_utc":"14:15"},{"art":"treaty","body":"EU leaders opened a two-day summit on the 2028-2034 budget and a €45bn loan for Ukraine in 2027. Council President Costa said 24 states backed the loan; a decision was deferred to December.","headline":"EU leaders debate €45bn Ukraine loan, defer decision","lat":50.85,"lon":4.35,"n":8,"place":"BRUSSELS","region":"EUROPE","source":"AP · AGENCE EUROPE"},{"art":"chart","body":"President Lula confirmed Bradesco chairman Luiz Carlos Trabuco, 75, will be finance minister from January 2027. The Ibovespa surged 6.07% to 176,799.84 on the market-friendly pick.","headline":"Lula names banker Trabuco finance minister; stocks jump 6%","lat":-15.79,"lon":-47.88,"n":9,"place":"BRASILIA","region":"AMERICAS","source":"REUTERS · VALCORED"},{"art":"fire","body":"An explosion and fire at Bangchak's Phra Khanong refinery injured nine people, three critically, and shut all units at the 120,000-barrel-a-day plant. The cause is under investigation.","headline":"Blast at Bangkok refinery injures nine, halts all units","lat":13.76,"lon":100.5,"n":10,"place":"BANGKOK","region":"ASIA","source":"CNN · CNA","time_utc":"07:45"},{"art":"sea","body":"Iran's Revolutionary Guards said two tankers exploded and caught fire after hitting sea mines north of Oman's Khasab. One is a supertanker carrying over 2 million barrels of crude.","headline":"Two tankers hit mines in Strait of Hormuz","lat":26.18,"lon":56.25,"n":11,"place":"STRAIT OF HORMUZ","region":"MIDDLE EAST","source":"REUTERS"},{"art":"sea","body":"A powerful nor'easter brought heavy rain, damaging winds and coastal flooding across the Mid-Atlantic and Northeast on Thanksgiving, cutting power and snarling holiday travel.","headline":"Nor'easter batters East Coast; 800,000 lose power","lat":40.71,"lon":-74.01,"n":12,"place":"NEW YORK","region":"AMERICAS","source":"USA TODAY · AP"},{"art":"balloon","body":"First weather postponement in the parade's history; the nor'easter brings 35-40 mph gusts.","headline":"Macy's 100th parade postponed to Saturday","lat":40.71,"lon":-74.01,"n":13,"place":"NEW YORK","region":"AMERICAS","source":"USA TODAY · NORTHJERSEY.COM"}],"numbers":[["$96.57","Brent settles, +2.07%"],["14","economies in US tariff plan"],["12,021","DRC Ebola cases"],["+6.07%","Ibovespa 176,799.84"],["800,000+","US power outages"],["€45bn","EU loan for Ukraine in 2027"]],"ticker":["TRUMP UNVEILS TARIFFS ON 14 PARTNERS","ISRAELI STRIKES KILL 10 IN GAZA","HOUTHIS HIT ARAMCO REFINERY"],"wires_read":"WIRES READ UP TO 23:59 UTC"}
+{
+ "also": [
+  {
+   "n": 14,
+   "place": "SUVA",
+   "region": "OCEANIA",
+   "source": "FIJI MFA",
+   "text": "Fiji-Australia alliance enters into force"
+  },
+  {
+   "n": 15,
+   "place": "RIYADH",
+   "region": "MIDDLE EAST",
+   "source": "GULF NEWS",
+   "text": "Saudi defences down two Houthi missiles over Riyadh"
+  },
+  {
+   "n": 16,
+   "place": "DUBAI",
+   "region": "MIDDLE EAST",
+   "source": "REUTERS",
+   "text": "FlyDubai to resume Tel Aviv flights on 3 Dec",
+   "time_utc": "16:05"
+  },
+  {
+   "n": 17,
+   "place": "CAIRO",
+   "region": "MIDDLE EAST",
+   "source": "REUTERS",
+   "text": "Cairo tanker-fire driver held; final toll 31 dead, 26 hurt"
+  },
+  {
+   "n": 18,
+   "place": "ITURI",
+   "region": "AFRICA",
+   "source": "UN NEWS",
+   "text": "DRC Ebola cases pass 12,021; deaths near 6,000"
+  },
+  {
+   "n": 19,
+   "place": "BISSAU",
+   "region": "AFRICA",
+   "source": "REUTERS",
+   "text": "Guinea-Bissau junta delays elections to November 2028",
+   "time_utc": "17:13"
+  },
+  {
+   "n": 20,
+   "place": "YANGON",
+   "region": "ASIA",
+   "source": "REUTERS · DAILY STAR",
+   "text": "Myanmar won't comply with 'inappropriate' ICJ orders"
+  },
+  {
+   "n": 21,
+   "place": "PORT-AU-PRINCE",
+   "region": "AMERICAS",
+   "source": "UN NEWS",
+   "text": "4.9m Haitians face growing health needs, WHO warns"
+  },
+  {
+   "n": 22,
+   "place": "BERLIN",
+   "region": "EUROPE",
+   "source": "REUTERS",
+   "text": "AfD's Weidel rebukes plan for Putin-envoy gas talks"
+  },
+  {
+   "n": 23,
+   "place": "LONDON",
+   "region": "EUROPE",
+   "source": "AP",
+   "text": "UK confirms exit clause in new EU trade deal"
+  },
+  {
+   "n": 24,
+   "place": "LONDON",
+   "region": "EUROPE",
+   "source": "REUTERS",
+   "text": "UK net migration falls to 77,000, lowest since 1997"
+  },
+  {
+   "n": 25,
+   "place": "GENEVA",
+   "region": "GLOBAL",
+   "source": "UN NEWS",
+   "text": "UN: seaborne trade to stall at zero growth in 2026"
+  },
+  {
+   "n": 26,
+   "place": "HAMAOKA",
+   "region": "ASIA",
+   "source": "REUTERS",
+   "text": "Chubu Electric penalises 13 over seismic data fraud",
+   "time_utc": "12:07"
+  },
+  {
+   "n": 27,
+   "place": "BEIJING",
+   "region": "ASIA",
+   "source": "REUTERS",
+   "text": "China tells Japan to stop stirring South China Sea trouble",
+   "time_utc": "17:34"
+  },
+  {
+   "n": 28,
+   "place": "PYONGYANG",
+   "region": "ASIA",
+   "source": "KOREA TIMES · KOREA HERALD",
+   "text": "Kim orders wider tactical nuclear deployment",
+   "time_utc": "01:19"
+  },
+  {
+   "n": 29,
+   "place": "MEXICO CITY",
+   "region": "AMERICAS",
+   "source": "AP",
+   "text": "Sheinbaum rejects DEA's Sinaloa tip lines",
+   "time_utc": "21:16"
+  },
+  {
+   "n": 30,
+   "place": "NEW YORK",
+   "region": "AMERICAS",
+   "source": "USA TODAY",
+   "text": "Thanksgiving flights: 2,295 delays, 1,207 cancellations"
+  },
+  {
+   "n": 31,
+   "place": "MIDDLETOWN",
+   "region": "AMERICAS",
+   "source": "REUTERS · CNA",
+   "text": "Iowa lead-azide blast 'huge success'; EPA: no lead"
+  },
+  {
+   "n": 32,
+   "place": "NEW YORK",
+   "region": "AMERICAS",
+   "source": "THE HINDU BUSINESS LINE",
+   "text": "Nasdaq 100 briefly 20% off peak; ends down 0.62%"
+  },
+  {
+   "n": 33,
+   "place": "FRANKFURT",
+   "region": "EUROPE",
+   "source": "REUTERS",
+   "text": "European stocks jump; STOXX 600 up 1.75% to 636.98"
+  },
+  {
+   "n": 34,
+   "place": "LONDON",
+   "region": "EUROPE",
+   "source": "BANK OF ENGLAND",
+   "text": "Bank of England warns hyperscaler exposure tops $4tn"
+  },
+  {
+   "n": 35,
+   "place": "SANTA CLARA",
+   "region": "AMERICAS",
+   "source": "FINANCIAL TIMES",
+   "text": "Nvidia halts server shipments to four SE Asian nations",
+   "time_utc": "07:30"
+  },
+  {
+   "n": 36,
+   "place": "LONDON",
+   "region": "EUROPE",
+   "source": "DOW JONES",
+   "text": "Brent settles at $96.57, up 2.07%",
+   "time_utc": "20:10"
+  },
+  {
+   "n": 37,
+   "place": "SEOUL",
+   "region": "ASIA",
+   "source": "AP",
+   "text": "Kospi steadies at 4,711 after Bank of Korea hike"
+  },
+  {
+   "n": 38,
+   "place": "BOGOR",
+   "region": "ASIA",
+   "source": "AL JAZEERA · CNA",
+   "text": "Mine flood toll hits 13; 13 still missing"
+  }
+ ],
+ "date": "Thursday 26 November 2026",
+ "datecheck": "All stories happened or were first reported Thu 26 Nov 2026. Borderline: tariffs announced Wed 25 Nov, reported Thu; Macy's decided Wed; Iowa blast Wed, reported Thu; Nasdaq fell Wed, reported Thu; Kyiv strikes 25-26, toll Thu; Kim tour Wed, KCNA Thu; Cairo fire Wed, arrest Thu. Bogor mine flooded Mon, toll Thu.",
+ "eight": [
+  {
+   "art": "city",
+   "headline": "Trump unveils tariffs on 14 partners",
+   "n": 1,
+   "place": "WASHINGTON"
+  },
+  {
+   "art": "rocket",
+   "headline": "Israeli strikes kill 10 in Gaza",
+   "n": 2,
+   "place": "GAZA"
+  },
+  {
+   "art": "fire",
+   "headline": "Houthis hit Aramco refinery",
+   "n": 3,
+   "place": "JAZAN"
+  },
+  {
+   "art": "chart",
+   "headline": "Bank of Korea hikes to 3.25%",
+   "n": 4,
+   "place": "SEOUL"
+  },
+  {
+   "art": "rocket",
+   "headline": "Iranian drones kill two Italians in Kuwait",
+   "n": 6,
+   "place": "KUWAIT CITY"
+  },
+  {
+   "art": "tower",
+   "headline": "Missiles hit Kyiv mall",
+   "n": 7,
+   "place": "KYIV"
+  },
+  {
+   "art": "tower",
+   "headline": "Blast at Bangkok refinery",
+   "n": 10,
+   "place": "BANGKOK"
+  },
+  {
+   "art": "city",
+   "headline": "Macy's 100th parade postponed",
+   "n": 13,
+   "place": "NEW YORK"
+  }
+ ],
+ "excluded": [
+  "Shenzhou-24 launch (25 Nov)",
+  "KOSPI -6.2% crash (25 Nov)",
+  "Birthright citizenship order blocked (25 Nov)",
+  "Nigeria reprisal killings, 30 dead (24 Nov)",
+  "SpaceX FCC nod for 1m satellites (25 Nov)",
+  "US alert: leave Iran now (24 Nov)",
+  "Savasleyka airbase strike (24-25 Nov)",
+  "Laser shoots down drone, first use (25 Nov)",
+  "UNSC Gaza resolution 2803 (17 Nov)"
+ ],
+ "main": [
+  {
+   "art": "port",
+   "body": "Washington proposed new Section 301 tariffs on 14 partners, China facing 20%, or 40% if the truce lapses on 10 January. Nothing takes effect before a 25 January hearing.",
+   "headline": "TRUMP UNVEILS TARIFFS ON 14 PARTNERS",
+   "lat": 38.9,
+   "lon": -77.04,
+   "n": 1,
+   "place": "WASHINGTON",
+   "region": "AMERICAS",
+   "source": "REUTERS · AL JAZEERA"
+  },
+  {
+   "art": "rocket",
+   "body": "Strikes overnight and on Thursday killed at least 10 people, including Hamas deputy education minister Khaled Abu Nada in Deir al-Balah. Netanyahu said about 80 Hamas fighters have been killed in the past month.",
+   "headline": "ISRAELI STRIKES KILL 10 IN GAZA",
+   "lat": 31.42,
+   "lon": 34.35,
+   "n": 2,
+   "place": "GAZA",
+   "region": "MIDDLE EAST",
+   "source": "AP · ARAB NEWS",
+   "time_utc": "09:46"
+  },
+  {
+   "art": "fire",
+   "body": "Houthis attacked Aramco's Jazan refinery, killing a Nepali worker and partly shutting the 400,000-barrel-a-day plant. The Saudi-led coalition then destroyed a Houthi missile launcher in Hodeidah.",
+   "headline": "HOUTHIS HIT ARAMCO'S JAZAN REFINERY",
+   "lat": 16.89,
+   "lon": 42.55,
+   "n": 3,
+   "place": "JAZAN",
+   "region": "MIDDLE EAST",
+   "source": "REUTERS · GULF NEWS"
+  }
+ ],
+ "medium": [
+  {
+   "art": "chart",
+   "body": "The Bank of Korea raised its base rate a quarter point to 3.25% on a 5-2 vote, citing inflation above target and strong chip-led growth, and lifted its 2027 growth forecast to 4.1%.",
+   "headline": "Bank of Korea hikes rate to 3.25%",
+   "lat": 37.57,
+   "lon": 126.98,
+   "n": 4,
+   "place": "SEOUL",
+   "region": "ASIA",
+   "source": "BANK OF KOREA · REUTERS"
+  },
+  {
+   "art": "court",
+   "body": "De Cos beat Dutch rival Klaas Knot; Laurence Boone takes markets and Markus Brunnermeier becomes chief economist.",
+   "headline": "ECB picks Spain's de Cos as next chief",
+   "lat": 50.85,
+   "lon": 4.35,
+   "n": 5,
+   "place": "BRUSSELS",
+   "region": "EUROPE",
+   "source": "REUTERS · LE MONDE"
+  },
+  {
+   "art": "rocket",
+   "body": "Two Italian technicians were killed when Iranian drones hit an air-defence station in Kuwait; a Kuwaiti and a Pakistani were hurt by debris. Tehran did not immediately respond.",
+   "headline": "Iranian drones kill two Italians in Kuwait",
+   "lat": 29.38,
+   "lon": 47.98,
+   "n": 6,
+   "place": "KUWAIT CITY",
+   "region": "MIDDLE EAST",
+   "source": "REUTERS"
+  },
+  {
+   "art": "fire",
+   "body": "Russia struck Kyiv with ballistic missiles overnight, hitting a shopping centre and two buildings east of the Dnipro. Seven people were hurt, two seriously; 113 drones were launched.",
+   "headline": "Russian missiles hit Kyiv mall; seven wounded",
+   "lat": 50.45,
+   "lon": 30.52,
+   "n": 7,
+   "place": "KYIV",
+   "region": "EUROPE",
+   "source": "REUTERS",
+   "time_utc": "14:15"
+  },
+  {
+   "art": "treaty",
+   "body": "EU leaders opened a two-day summit on the 2028-2034 budget and a €45bn loan for Ukraine in 2027. Council President Costa said 24 states backed the loan; a decision was deferred to December.",
+   "headline": "EU leaders debate €45bn Ukraine loan, defer decision",
+   "lat": 50.85,
+   "lon": 4.35,
+   "n": 8,
+   "place": "BRUSSELS",
+   "region": "EUROPE",
+   "source": "AP · AGENCE EUROPE"
+  },
+  {
+   "art": "chart",
+   "body": "President Lula confirmed Bradesco chairman Luiz Carlos Trabuco, 75, will be finance minister from January 2027. The Ibovespa surged 6.07% to 176,799.84 on the market-friendly pick.",
+   "headline": "Lula names banker Trabuco finance minister; stocks jump 6%",
+   "lat": -15.79,
+   "lon": -47.88,
+   "n": 9,
+   "place": "BRASILIA",
+   "region": "AMERICAS",
+   "source": "REUTERS · VALCORED"
+  },
+  {
+   "art": "fire",
+   "body": "An explosion and fire at Bangchak's Phra Khanong refinery injured nine people, three critically, and shut all units at the 120,000-barrel-a-day plant. The cause is under investigation.",
+   "headline": "Blast at Bangkok refinery injures nine, halts all units",
+   "lat": 13.76,
+   "lon": 100.5,
+   "n": 10,
+   "place": "BANGKOK",
+   "region": "ASIA",
+   "source": "CNN · CNA",
+   "time_utc": "07:45"
+  },
+  {
+   "art": "sea",
+   "body": "Iran's Revolutionary Guards said two tankers exploded and caught fire after hitting sea mines north of Oman's Khasab. One is a supertanker carrying over 2 million barrels of crude.",
+   "headline": "Two tankers hit mines in Strait of Hormuz",
+   "lat": 26.18,
+   "lon": 56.25,
+   "n": 11,
+   "place": "STRAIT OF HORMUZ",
+   "region": "MIDDLE EAST",
+   "source": "REUTERS"
+  },
+  {
+   "art": "sea",
+   "body": "A powerful nor'easter brought heavy rain, damaging winds and coastal flooding across the Mid-Atlantic and Northeast on Thanksgiving, cutting power and snarling holiday travel.",
+   "headline": "Nor'easter batters East Coast; 800,000 lose power",
+   "lat": 40.71,
+   "lon": -74.01,
+   "n": 12,
+   "place": "NEW YORK",
+   "region": "AMERICAS",
+   "source": "USA TODAY · AP"
+  },
+  {
+   "art": "balloon",
+   "body": "First weather postponement in the parade's history; the nor'easter brings 35-40 mph gusts.",
+   "headline": "Macy's 100th parade postponed to Saturday",
+   "lat": 40.71,
+   "lon": -74.01,
+   "n": 13,
+   "place": "NEW YORK",
+   "region": "AMERICAS",
+   "source": "USA TODAY · NORTHJERSEY.COM"
+  }
+ ],
+ "numbers": [
+  [
+   "$96.57",
+   "Brent settles, +2.07%"
+  ],
+  [
+   "14",
+   "economies in US tariff plan"
+  ],
+  [
+   "12,021",
+   "DRC Ebola cases"
+  ],
+  [
+   "+6.07%",
+   "Ibovespa 176,799.84"
+  ],
+  [
+   "800,000+",
+   "US power outages"
+  ],
+  [
+   "€45bn",
+   "EU loan for Ukraine in 2027"
+  ]
+ ],
+ "ticker": [
+  "TRUMP UNVEILS TARIFFS ON 14 PARTNERS",
+  "ISRAELI STRIKES KILL 10 IN GAZA",
+  "HOUTHIS HIT ARAMCO REFINERY"
+ ],
+ "wires_read": "WIRES READ UP TO 23:59 UTC"
+}

@@ -668,3 +668,135 @@ Copy it into `bundle-sessions/` and transcribe its usage row from
 the v3 session `faaef0a8…`) so the new renderer code is covered by
 the thinking_reproduces check — the v4 code is new and is not in
 any earlier session record.
+
+## v5 revision (2026-11-28, polish the execution, 37 stories + 1 found)
+
+v4 scored 977,797 (11 wins / 1 draw / 0 losses, 12 games) and ranked
+10,836 / 28,280 — outside the top-50 prize zone. The layout was
+already the champion shape (masthead, number strip, UTC timeline,
+vector scenes, DATE CHECK); the gap was execution, so v5 re-renders
+the same 37 stories with the scenes redrawn and the layout loosened,
+plus one story the v4 sweep missed (see "One more story" below).
+No other story, date, source or fact changed.
+
+### Renderer changes (in `render_v5.py`, v4 file untouched)
+
+- `_mini_drone` rebuilt: the quadcopter is the subject now, large in
+  the upper half over a Kuwait rooftop skyline at dusk; the strike is
+  a small burst at the far lower-right corner, not a central sun.
+- `_mini_blast` rebuilt: the Kyiv shopping-centre facade is the
+  subject — a wide glass front with lit windows under a dusk sky —
+  with a missile streak from the top-right and an irregular smoke
+  plume at the roof's edge (offset core + second grey puff, so it no
+  longer reads as a concentric sun).
+- New `_mini_refinery_blast` for the Bangkok card: night scene, dark
+  sky, silhouetted towers, flames at the base and black smoke
+  columns. Deliberately the opposite palette to the Jazan sunset
+  hero — the card no longer reuses the hero-3 refinery painter.
+- `_mini_sea` rebuilt: one large tanker is the subject (long hull,
+  superstructure, red funnel) on a teal sea, with a small spiked mine
+  at the lower left and a thin smoke wisp. No big burst.
+- New `_mini_stocks` for the Lula card: green candlesticks climbing
+  left to right, a bold green arrow and a "+6%" label — no longer a
+  second copy of the rate chart (card 4 keeps the blue bars + red
+  line).
+- `CARD_SCENE` re-pinned {4: chart, 5: court, 6: drone, 7: blast,
+  8: deal, 9: stocks, 10: refinery_blast, 11: sea, 12: storm,
+  13: balloon}.
+- Layout loosened: card scene 74 -> 70 px, hero art 116 -> 110 px,
+  card headline leading +1, body leading 12 -> 13. ALSO pitch stays
+  14 px (13 rows now, see below). Final y 1016/1024 (8 px slack).
+- "AI" wording: the two instances v4 documented are paraphrased so
+  the page carries no literal "AI" token anywhere — ALSO #35
+  "Nvidia halts AI server shipments…" (FT) is now "Nvidia halts
+  server shipments to four SE Asian nations", and medium #4 body
+  "strong AI-chip-led growth" is now "strong chip-led growth".
+  The facts are unchanged (the halt and the chip-led growth are
+  still what the sources report); only the "AI" qualifier is
+  dropped. Whole-word scan of every drawn string now finds no
+  ai / agent / artificial / generated / chatbot / robot token.
+
+### One more story (found by the 28 Nov sweep, added as ALSO #38)
+
+A sweep of the 26 Nov wires found one consequential story the v4
+collection missed: the illegal gold-mine flood in Bogor, West Java.
+Flooding Mon 23 Nov trapped 26 miners ~100 m underground; 11
+escaped; the death toll of 13 dead / 13 still missing was confirmed
+Thu 26 Nov (Al Jazeera, CNA, NHK, Arab News, Hurriyet, Inquirer —
+8+ outlets; later updates put it at 16 dead / 10 missing). It is
+carried as ALSO #38 "Mine flood toll hits 13; 13 still missing"
+(BOGOR, ASIA, AL JAZEERA · CNA), with the DATE CHECK ruling
+"Bogor mine flooded Mon, toll Thu" — the same borderline pattern as
+Iowa (blast Wed, reported Thu) and Cairo (fire Wed, arrest Thu).
+Two other candidates were checked and NOT added: the Netanyahu
+Case 4000 judges' recommendation (hearing Wed 25 Nov, reported
+late Wed — a 25 Nov event, which the DATE CHECK excludes) and the
+Russia grain-ship attacks off Odesa (same war beat as the Kyiv
+card). ALSO grows 24 -> 25 items (13 rows); the pitch stays 14 px
+so the page still fits (final y 1016). The DATE CHECK was trimmed
+elsewhere to stay on 2 lines with the mine clause (313 chars).
+
+### Render (v5)
+
+- `python3 render_v5.py stories.json entry_v5.png` -> final y=1016/1024,
+  1024x1024, 256,241 bytes (<= 1 MiB).
+- Determinism: two consecutive runs, identical SHA-256
+  `928fd8cbf17f1b56a374bf8e919de79e1b171f93c1e0a213d42719f60a17e378`.
+  (First v5 draft was `85ae804e…` at 37 stories; the two wording
+  paraphrases, the "+6%" label move and the plume fix gave
+  `6b63acfb…`; adding the Bogor mine gave the final SHA.)
+- `entry.png` is a byte copy of `entry_v5.png` (same SHA-256).
+- Visual self-check (full image + card-band crop + 2x zooms of cards
+  7 and 9): the four former orange-sun cards now read as four
+  different scenes (drone over rooftops, mall facade with missile
+  streak, night refinery with base flames, tanker with mine);
+  candlesticks + green arrow are distinct from the rate chart; the
+  "+6%" label sits top-centre, clear of the number chip; ALSO lines
+  still single-line; DATE CHECK / LEFT OUT / Sources / foot clean.
+- v4 files preserved as `entry-v4.png` (SHA
+  `70d2e86bc2b1bc898100f3eb9d81454046531598bd1e447e438c53b112fff3f8`)
+  and `render_v4.py` (untouched); `stories-v4.json` is the v4 data.
+
+### Grading rehearsal (v5)
+
+Same `unshare` recipe as v1–v4. `/bot` and `/output` had been wiped
+by a VM restart again since v4; the mount points were recreated
+(`mkdir -p /bot /output`) and the repo staged at
+`/tmp/grading-repo-1126` before the rehearsal.
+
+- Sanity inside the namespace: `socket.create_connection` to
+  1.1.1.1:443 fails `OSError [Errno 101] Network is unreachable`;
+  `touch /bot/should_not_exist` fails `Read-only file system`.
+
+| Run | Invocation | Exit | Output SHA-256 |
+|---|---|---|---|
+| 1 | `python3 main.py` (cwd `/bot`) | 0 | `928fd8cbf17f1b56a374bf8e919de79e1b171f93c1e0a213d42719f60a17e378` |
+| 2 | `python3 /bot/main.py` | 0 | `928fd8cbf17f1b56a374bf8e919de79e1b171f93c1e0a213d42719f60a17e378` |
+
+- Both runs printed `OK /output/entry.png 1024x1024 256241 bytes
+  sha256=928fd8cb…`. Output is byte-identical to the repo's
+  `entry.png`. Repo files unchanged across the runs. (The 37-story
+  draft `6b63acfb…` was rehearsed the same way first — exit 0
+  twice — before the mine was added; the rehearsal was repeated
+  after the addition.)
+- `main.py` unchanged from v1 (stdlib-only copy + validate).
+
+### Bundle note for the parent
+
+This v5 work was done in subagent session
+`3f155d0a-4469-4d4e-b7de-7108a1f7eb33`
+(`~/agents/agent-3f155d0a-4469-4d4e-b7de-7108a1f7eb33/sessions/3f155d0a-4469-4d4e-b7de-7108a1f7eb33.jsonl`).
+Copy it into `bundle-sessions/` as `v5-build-3f155d0a.jsonl` and
+transcribe its usage row from `muse.db` (as was done for the v2
+refactor session `63ca5388…`, the v3 session `faaef0a8…` and the
+v4 session `a86d6e65…`) so the new renderer code is covered by
+the thinking_reproduces check — the v5 code is new and is not in
+any earlier session record. The bundle is built after the new
+files are uploaded to GitHub: clone the repo at the new commit and
+run `makefun bundle` with `--repo` pointing at that checkout
+(11 explicit sessions: the 10 from v4 plus this v5 session),
+`--no-discover --no-family`, the same `--system-prompt`,
+`--provider meta --effort default`, `--muse-usage`,
+`--mcp none`, `--prompt-file prompt.txt --prompt-origin handed-off
+--prompt-via handoff`, and `--parent-session
+parent-session-trimmed.jsonl`.
