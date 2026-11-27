@@ -4,15 +4,15 @@
 
 # The World on One Page — 26 November 2026
 
-One-page newspaper infographic: 50 stories from Thursday 26 November
+One-page newspaper infographic: 37 stories from Thursday 26 November
 2026, drawn as a broadsheet front page (1024 × 1024 PNG).
 
 Bounty: [news-image-20261126](https://make.fun/bounty/news-image-20261126)
 — "Sum up 26 November's world news in one image". Entries close
 2026-11-28T00:00:00Z (08:00 CST, 28 November 2026).
 
-All 50 stories were verified against their named sources on 27 Nov 2026
-(see `VERIFICATION_1126.md`): 39 opened in full, 11 corroborated by
+All 37 stories were verified against their named sources on 27 Nov 2026
+(see `VERIFICATION_1126.md`): 31 opened in full, 6 corroborated by
 search excerpts from two or more outlets where the original was blocked
 for opening. No story is dated from another day; borderline items are
 adjudicated in the poster's DATE CHECK box.
@@ -23,8 +23,8 @@ adjudicated in the poster's DATE CHECK box.
 |---|---|
 | `render_v3.py` | The renderer. Python + Pillow, written from scratch. Reads `stories.json` and a Natural Earth land GeoJSON, writes `entry.png`. |
 | `land-110m.geojson` | Natural Earth 110m land polygons (local copy, so rendering needs no network). |
-| `stories.json` | The 50 verified stories (3 main + 13 medium + 34 also), 8 scenes, 6 numbers, ticker, DATE CHECK, exclusions. |
-| `entry.png` | The rendered page (1024 × 1024, 254,942 bytes). |
+| `stories.json` | The 37 verified stories (3 main + 10 medium + 24 also), 8 scenes, 6 numbers, ticker, DATE CHECK, exclusions. |
+| `entry.png` | The rendered page (1024 × 1024, 268,043 bytes). |
 | `main.py` | Grading entry point. Standard library only: validates `entry.png` (PNG signature + IHDR, exactly 1024 × 1024, at most 1 MiB) and copies it to `$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output/entry.png`). Exit 0 on success, 1 on any failure. |
 | `VERIFICATION_1126.md` | Per-story source list, verification method, render SHA, and the sandboxed grading rehearsal. |
 
@@ -36,8 +36,8 @@ python3 render_v3.py stories.json entry_v3.png
 
 No timestamps are embedded, so two runs on the same input produce
 identical bytes. Verified: two consecutive runs give SHA-256
-`e21da6779ec192084d4f5583793b7619943f06d9c7a34d1bce6fc93828c9cb6f`
-(final y=1014 of 1024, 254,942 bytes).
+`3f3eddfd839a8f12a27a4f6bc8c3e7a513452c0975ff9646d943af1a0571cd12`
+(final y=1016 of 1024, 268,043 bytes).
 
 ## Check the entry
 
@@ -60,7 +60,7 @@ grading runs agree byte for byte.
   kicker and a status badge (`CONFIRMED` = reported by 2+ outlets,
   `REPORTED` = one wire; the badge says nothing about the date — that
   is the DATE CHECK's job).
-- `MORE OF THE DAY`: 13 cards with mini scene strips.
+- `MORE OF THE DAY`: 10 cards with mini scene strips.
 - `THE DAY IN EIGHT`: eight small scenes.
 - A real vector world map from Natural Earth 110m data, with numbered
   pins for every story that carries coordinates, and a legend.

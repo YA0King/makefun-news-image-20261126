@@ -204,3 +204,179 @@ image and validates it.
   cgroup memory cap (writes denied); the equivalents used were
   `unshare` namespaces + `ulimit -v`. The program's memory footprint
   makes the distinction immaterial here.
+
+---
+
+## v2 revision (2026-11-27, user asked to revise before submitting)
+
+User feedback on v1 (seen on the image itself): (1) the whole page's
+type is too small vs the 11-24 winner — "dense tiny text"; (2) the
+bottom ALSO list is too dense to read; (3) small-title cramping and
+busy number-strip decoration. The user also circled a real overlap:
+THE DAY IN EIGHT's second-row captions printed over the ALSO header.
+A further overlap (map legend confidence line vs the MORE OF THE DAY
+right header) and a scene-glow bleed onto card headlines were found
+during the v2 visual check and fixed too.
+
+### Font-size measurement (winner-1124-rank1.webp vs our v1, both 1024×1024)
+
+Measured by ink height / row pitch with PIL projections on matching
+regions (winner file: `~/workspace/makefun/gap-analysis/winner-1124-rank1.webp`):
+
+| Element | Winner | v1 | v2 |
+|---|---|---|---|
+| Masthead ink height | 72 px | 72 px | 72 px (52 pt, already at parity) |
+| Numbers digits | ~29–42 px | 17 px | ~22 px cap (26 pt) |
+| Ticker ink height | ~17 px | 9 px | ~12 px (18 pt) |
+| Hero headline, per line | ~22 px cap | ~15 px cap | ~19 px cap (26 pt, fallback 24/22) |
+| Hero body, per line | ~14 px | ~8 px | ~11 px (13 pt) |
+| Card headline | ~13–16 px | ~11 px | ~13 px (13 pt, fallback 12/11) |
+| ALSO text | ~15 px ink / 18 px pitch | ~8 px ink / 10 px pitch | ~11 px ink / 15 px pitch |
+| DATE CHECK text | ~16 px | ~8 px | ~11 px |
+
+### Content changes (37 stories: 3 main + 10 medium + 24 ALSO)
+
+- ALSO 34 → 24 (v1 numbers shown). Deleted 10 weakest, all from ALSO:
+  #23 Leipzig (German court firearm permits — domestic procedural),
+  #25 Luxembourg (EU wind-permit ruling — niche),
+  #27 Seoul (AI exam-cheating probe — oddity, search-only),
+  #31 Taipei (Nikkei single outlet — weakest verification),
+  #33 Detroit (NFL scores — pure sports),
+  #36 St. Louis (record snow — pure weather),
+  #37 Seattle (tornado *warning* — not an event),
+  #38 Montgomery County (water conservation — weather follow-on),
+  #40 Nashville (first snow since 1950 — weather trivia),
+  #49 New York (Bitcoin — Bloomberg single outlet, weakest verification).
+  Kept weather with real impact: #35 Wentzville arena collapse and
+  #39 flight delays/cancellations (hard numbers).
+- Medium 13 → 10 (winner uses 8–10 cards; 13 rows were the crowding
+  root cause). Deleted v1 #9 Hong Kong (global-stocks summary —
+  duplicates the ALSO Kospi/Nikkei lines), #10 London Altria
+  (possible-only takeover, no agreement), #15 Senkaku (recurring
+  incident, borderline date 22:42 UTC 25 Nov). Kept #11
+  Guinea-Bissau for Africa coverage and consequence.
+- Renumbered everything sequentially 1–37 (main 1–3, medium 4–13,
+  ALSO 14–37). THE DAY IN EIGHT: Detroit #33 replaced by Cairo
+  tanker fire (#16, "Cairo tanker fire kills 31", fire scene);
+  Suva → #11, Hormuz → #10. PIN_NUDGE keys updated (old 10 London
+  deleted, old 11 Bissau → new 9).
+- DATE CHECK: Senkaku borderline clause removed (story gone). The
+  other three borderline rulings (Kyiv, Kim, Cairo) unchanged.
+- Numbers strip: all 6 figures still sourced — $96.57 Brent (now
+  ALSO #34), 3.25% BoK (#3), 12,021 Ebola (now ALSO #17), +6.07%
+  Ibovespa (#7), 800,000+ outages (#12), €45bn EU loan (#6). Two
+  captions shortened as labels only (facts/numbers unchanged):
+  "US power outages, Thanksgiving storm" → "US power outages";
+  "Ibovespa jumps to 176,799.84" → "Ibovespa 176,799.84".
+- Ticker shortened (display copy only; both facts stay on the page):
+  "IRANIAN DRONES KILL 2 ITALIANS IN KUWAIT" → "…KILL 2 ITALIANS"
+  (Kuwait is in card #4's headline); "HOUTHIS HIT ARAMCO REFINERY;
+  BRENT $96.57" → "HOUTHIS HIT ARAMCO REFINERY" (Brent is in the
+  numbers strip). Needed so the ticker fits at 18 pt.
+- Regions after the cuts: EUROPE 9 · MIDDLE EAST 7 · ASIA 9 ·
+  AFRICA 2 · AMERICAS 8 · OCEANIA 1 · GLOBAL 1 (37 total).
+  Subtitle and map legend recompute from the data, verified in the
+  render ("37 STORIES, ALL FROM THURSDAY 26 NOVEMBER 2026 · …").
+
+### Typography / spacing changes (in `render_v3.py`)
+
+- Masthead 52 pt unchanged (already at winner parity). Sub-line
+  12 → 13 pt. Ticker 15 → 18 pt with a font-size fallback loop
+  (18/17/16/15) — see bug note below.
+- Numbers strip: big 22 → 26 pt, captions 9 → 10 pt, strip advance
+  30 → 32 px; divider lines faded to (214, 207, 193) and shortened
+  (y+4..y+30 instead of y+2..y+36).
+- Timeline: axis labels 8 → 9 pt, event labels 9 → 10 pt, chip
+  10 → 11 pt; 4 labels shown, no overlap with WIRES READ.
+- Heroes: art 56 → 52 px; kicker 10 → 11 pt (chip 17 px); headline
+  21 → 26 pt with fallback (26/24/22) and line-height = size;
+  body 11 → 13 pt, leading 15; source/badge 9 → 10 pt.
+- Map: 56 → 64 px so the legend + confidence line fit inside the
+  box; legend title 10 pt (region rows unchanged at 9 pt).
+- Cards: 10 cards in 2 rows (was 13 in 3 rows); card height
+  70 → 76 px, scene strip 18 → 20 px; headline 11 → 13 pt with
+  fallback (13/12/11), body 10 → 11 pt, source 8 → 9 pt (moved to
+  ry+66).
+- THE DAY IN EIGHT: caption 10 → 11 pt; section advance fixed (below).
+- ALSO: 9 → 11 pt, row pitch 10 → 15 px (12 rows).
+- Footer: DATE CHECK title 11 → 12 pt, body 10 → 11 pt (leading
+  13); LEFT OUT and Sources 9 → 10 pt (leading 12); foot 8 → 9 pt.
+
+### Overlap bugs found and fixed
+
+1. **THE DAY IN EIGHT → ALSO (user-circled).** Root cause: the
+   section advance was `y += 2 * row_h - 15 + 6` (= 81 px) while
+   two rows of scenes + captions need 2 × 45 = 90 px, so the ALSO
+   header printed 9 px over the second-row captions. Fixed to
+   `y += 2 * row_h + 6` (= 96 px, 7 px clear).
+2. **Ticker cut off at both edges at 18 pt.** Root cause: the old
+   word-drop shrink loop stalled — after one shrink a part ends
+   with " …", and the next round removes the " …" token and re-adds
+   it, so the part never shrinks again; the loop burned 40
+   iterations and the ticker stayed 1159 px wide on a 996 px page.
+   Fixed with a font-size fallback (18/17/16/15); measured widths:
+   18 pt 1159, 17 pt 1097, 16 pt 1036, 15 pt 974 — with the shortened
+   ticker text the 18 pt version fits.
+3. **Scene-glow bleed.** `night_sky`'s radial glow ellipse (r up
+   to 26) and `mini_scene` "fire" domes (centre y+h−4, r up to
+   h//2) were drawn past the scene rect — up to 20 px below a card
+   strip, painting a big orange blob behind card headlines and
+   eight captions. Fixed by pasting both through a same-size mask
+   so they clip exactly to the scene rect; the in-rect look is
+   unchanged. (The Shenzhou smoke ellipses also extend ~12 px past
+   the hero art, but they sit behind the kicker row and are not
+   visible; left as-is.)
+4. **Map legend confidence line vs MORE OF THE DAY header.**
+   With map_h 52 the confidence line sat at the box edge and the
+   right-aligned header text nearly touched it. map_h 64 puts the
+   line inside the box with 6 px clear of the header.
+
+### Render (v2)
+
+- `python3 render_v3.py stories.json entry_v3.png` → final y=1016/1024,
+  1024×1024, 268,043 bytes (≤ 1 MiB).
+- Determinism: two consecutive runs, identical SHA-256
+  `3f3eddfd839a8f12a27a4f6bc8c3e7a513452c0975ff9646d943af1a0571cd12`.
+  (An intermediate render at 18 pt ticker / map 52 / ALSO 16 was
+  `7b257c14…` and overflowed at final y=1026; the bleed fix and the
+  ticker/map/ALSO fixes above produced the final SHA.)
+- `entry.png` is a byte copy of `entry_v3.png` (same SHA-256).
+- Visual self-check (full image at full view + 2× crops of the top
+  band, map/cards boundary, eight/ALSO boundary, footer): ticker
+  complete; numbers strip legible with faded dividers; hero
+  headlines/bodies readable; map pins + legend clean; 10 cards
+  readable with no glow behind headlines; eight captions clear of
+  the ALSO header; ALSO 24 items (14–37) all single-line, no
+  truncation; DATE CHECK / LEFT OUT / Sources / foot clean. Body
+  and list text are legible at full view without zooming.
+- "AI" wording: only 2 instances in `stories.json`, both quoted
+  news wording where the original mentions AI — ALSO #31 "Nvidia
+  halts AI server shipments…" (FT) and main #3 body "AI-chip-led
+  growth" (BoK/Reuters). No "DRAWN BY" line and no other AI/agent
+  wording on the page. (README.md line 73 mentions "DRAWN BY …"
+  only to state the page contains no such line; it is not rendered.)
+- v1 files preserved as `stories-v1.json`, `entry-v1.png`,
+  `render_v3-v1.py`.
+
+### Grading rehearsal (v2)
+
+Same `unshare` recipe as v1. Note: the `/bot` and `/output` mount
+points had been wiped by a VM restart since v1, so the first attempt
+ran without the bind mounts (RUN1 printed OK against the live
+directory — not a valid rehearsal) and RUN2 failed (no `/bot`). The
+mount points were recreated (`mkdir -p /bot /output`) and the
+rehearsal re-run properly:
+
+- Sanity inside the namespace: `socket.create_connection` to
+  1.1.1.1:443 fails `OSError [Errno 101] Network is unreachable`;
+  `touch /bot/should_not_exist` fails `Read-only file system`.
+
+| Run | Invocation | Exit | Output SHA-256 |
+|---|---|---|---|
+| 1 | `python3 main.py` (cwd `/bot`) | 0 | `3f3eddfd839a8f12a27a4f6bc8c3e7a513452c0975ff9646d943af1a0571cd12` |
+| 2 | `python3 /bot/main.py` | 0 | `3f3eddfd839a8f12a27a4f6bc8c3e7a513452c0975ff9646d943af1a0571cd12` |
+
+- Both runs printed `OK /output/entry.png 1024x1024 268043 bytes
+  sha256=3f3eddfd…`. Output is byte-identical to the repo's
+  `entry.png`. Repo files unchanged across the runs.
+- `main.py` unchanged from v1 (stdlib-only copy + validate).

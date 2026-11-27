@@ -4,8 +4,8 @@
 Built on v2 (cream paper, Didone masthead, ticker, 6-number strip,
 UTC timeline, heroes, map, ALSO list, DATE CHECK) and pushed toward
 what the 11-25 leaders do:
-  - 50 stories: 3 heroes + 13 cards with mini scene strips + 34 ALSO
-    one-liners (2 cols x 17 rows), after noble-koala (50 stories).
+  - 37 stories (v2): 3 heroes + 10 cards with mini scene strips + 24 ALSO
+    one-liners (2 cols x 12 rows, roomier pitch), after noble-koala.
   - 8 vector scenes: 3 hero scenes + 'THE DAY IN EIGHT' 4x2 small
     scenes, after wu-san (8 drawn scenes).
   - Full UTC timeline built from each story's time_utc field, after
@@ -152,10 +152,14 @@ def night_sky(d, x, y, w, h, seed, glow_y=None):
         d.line([(x, y + i), (x + w, y + i)],
                fill=tuple(int(c0[k] + (c1[k] - c0[k]) * f) for k in range(3)))
     if glow_y is not None:
-        for r in range(26, 0, -2):
-            d.ellipse([x + w // 2 - r * 3, glow_y - r,
-                       x + w // 2 + r * 3, glow_y + r],
-                      fill=(176, 84, 30))
+        # glow clipped to the scene rect via a mask (the raw ellipse
+        # bleeds below the scene onto headlines/captions)
+        gm = Image.new("L", (w, h), 0)
+        gd = ImageDraw.Draw(gm)
+        gd.ellipse([w // 2 - 78, (glow_y - y) - 26,
+                    w // 2 + 78, (glow_y - y) + 26], fill=255)
+        glow_img = Image.new("RGB", (w, h), (176, 84, 30))
+        d._image.paste(glow_img, (x, y), gm)
     rnd = random.Random(seed)
     for _ in range(26):
         sx = x + rnd.randint(3, w - 3)
@@ -282,10 +286,16 @@ def mini_scene(d, x, y, w, h, kind, seed):
     rnd = random.Random(seed)
     if kind == "fire":
         night_sky(d, x, y, w, h, seed=seed + 1, glow_y=y + h - 6)
-        bx = x + w // 2
+        bx = w // 2
         for r, col in ((h // 2, (255, 120, 20)), (h // 3, (255, 176, 32)),
                        (h // 5, (255, 230, 120))):
-            d.ellipse([bx - r, y + h - r - 4, bx + r, y + h - 4], fill=col)
+            # dome clipped to the strip via a mask (raw ellipse bleeds
+            # onto the card headline / eight caption below)
+            fm = Image.new("L", (w, h), 0)
+            fd = ImageDraw.Draw(fm)
+            fd.ellipse([bx - r, h - 4 - r, bx + r, h - 4 + r], fill=255)
+            ring = Image.new("RGB", (w, h), col)
+            d._image.paste(ring, (x, y), fm)
         d.rectangle([x, y + h - 5, x + w, y + h], fill=(16, 32, 60))
     elif kind == "sea":
         d.rectangle([x, y, x + w, y + h], fill=(206, 224, 234))
@@ -508,7 +518,7 @@ HERO_TOPIC = {1: "STRIKE", 2: "ENERGY", 3: "RATES"}
 
 # pin nudges (story n -> dx, dy) to unclump the map
 PIN_NUDGE = {1: (14, -8), 4: (-14, 8), 7: (-13, 9), 8: (13, -9),
-             10: (-6, 8), 11: (8, -10)}
+             9: (8, -10)}
 
 
 def build_timeline(data, all_stories):
@@ -608,30 +618,28 @@ def main():
     y += 4
 
     # ---- sub-line ----
-    f_sub = font(F_SANS_B, 12)
+    f_sub = font(F_SANS_B, 13)
     sw = d.textlength(sub, font=f_sub)
     d.text(((W - sw) / 2, y), sub, font=f_sub, fill=INK)
-    y += 13
+    y += 14
     d.line([(MX, y), (W - MX, y)], fill=INK, width=1)
     y += 3
 
     # ---- ticker (italic serif; diamonds drawn as vector shapes) ----
     if ticker:
-        f_tick = font(F_DISP_I, 15)
         parts = ticker.split("  ◆  ")
-        # shrink the longest part until the whole ticker fits the page
-        for _ in range(40):
+        # shrink the FONT (not the words) until the whole ticker fits:
+        # the old word-drop loop stalled because the trailing " …" token
+        # was removed and re-added each round, so a part never shrank twice
+        # and the ticker stayed wider than the page (cut off at both edges).
+        f_tick = None
+        for _sz in (18, 17, 16, 15):
+            f_tick = font(F_DISP_I, _sz)
             tw = sum(d.textlength(p, font=f_tick) for p in parts) + \
                 26 * (len(parts) - 1)
             if tw <= CW:
                 break
-            i = max(range(len(parts)),
-                    key=lambda j: d.textlength(parts[j], font=f_tick))
-            words = parts[i].split()
-            if len(words) > 2:
-                parts[i] = " ".join(words[:-1]) + " …"
-            else:
-                parts[i] = parts[i][:max(4, len(parts[i]) - 4)] + " …"
+        assert tw <= CW, f"ticker still too wide at 15pt: {tw} > {CW}"
         tw = sum(d.textlength(p, font=f_tick) for p in parts) + \
             26 * (len(parts) - 1)
         tx = (W - tw) / 2
@@ -643,29 +651,29 @@ def main():
                 d.polygon([(cx0, cy0 - 5), (cx0 + 5, cy0),
                            (cx0, cy0 + 5), (cx0 - 5, cy0)], fill=RED)
                 tx += 26
-        y += 17
+        y += 19
         d.line([(MX, y), (W - MX, y)], fill=INK, width=1)
         y += 3
 
     # ---- numbers strip: 6 cells ----
     cell_w = CW / 6
-    f_num = font(F_DISP_B, 22)
-    f_cap = font(F_SANS, 9)
+    f_num = font(F_DISP_B, 26)
+    f_cap = font(F_SANS, 10)
     for i, (big, small) in enumerate(numbers[:6]):
         cx = MX + i * cell_w
         if i > 0:
-            d.line([(cx - 4, y + 2), (cx - 4, y + 36)], fill=LIGHT_RULE,
-                   width=1)
+            d.line([(cx - 4, y + 4), (cx - 4, y + 30)],
+                   fill=(214, 207, 193), width=1)
         d.text((cx, y + 6), big, font=f_num, fill=INK)
         bw = d.textlength(big, font=f_num)
         cap = wrap(d, small, f_cap, cell_w - bw - 12)
-        draw_lines(d, cap[:2], cx + bw + 5, y + 8, f_cap, GRAY, 11)
-    y += 30
+        draw_lines(d, cap[:2], cx + bw + 5, y + 8, f_cap, GRAY, 12)
+    y += 32
     d.line([(MX, y), (W - MX, y)], fill=INK, width=1)
     y += 3
 
     # ---- UTC timeline strip: full 00:00-24:00 axis, event dots ----
-    f_tl = font(F_SANS_B, 10)
+    f_tl = font(F_SANS_B, 11)
     d.rectangle([MX, y, MX + 58, y + 14], fill=RED)
     d.text((MX + 5, y + 2), f"{wd_abbr} UTC", font=f_tl, fill=WHITE)
     axis_x0, axis_x1 = MX + 66, W - MX
@@ -675,7 +683,7 @@ def main():
         px = axis_x0 + (axis_x1 - axis_x0) * hh / 24.0
         d.line([(px, axis_y - 3), (px, axis_y + 3)], fill=GRAY, width=1)
         lab = f"{hh:02d}:00"
-        lw = d.textlength(lab, font=font(F_SANS, 8))
+        lw = d.textlength(lab, font=font(F_SANS, 9))
         lx = min(max(px - lw / 2, MX), W - MX - lw)
         d.text((lx, y + 1), lab, font=font(F_SANS, 8), fill=GRAY)
     for m, t, label in timeline:
@@ -686,7 +694,7 @@ def main():
     # event labels under the axis (max 6, earliest first, truncated).
     # Reserve room for the right-aligned wires-read note so the last
     # label never prints over it.
-    f_ev = font(F_SANS, 9)
+    f_ev = font(F_SANS, 10)
     wires_w = d.textlength(wires, font=f_ev) if wires else 0
     shown = timeline[:6]
     ex = axis_x0
@@ -697,8 +705,8 @@ def main():
         iw = d.textlength(item, font=f_ev)
         if ex + iw > axis_x1 - wires_w - 8:
             break
-        d.text((ex, y), t, font=font(F_SANS_B, 9), fill=RED)
-        ex += d.textlength(t, font=font(F_SANS_B, 9)) + 3
+        d.text((ex, y), t, font=font(F_SANS_B, 10), fill=RED)
+        ex += d.textlength(t, font=font(F_SANS_B, 10)) + 3
         d.text((ex, y), label, font=f_ev, fill=INK)
         ex += d.textlength(label, font=f_ev) + 10
         d.text((ex, y), "|", font=f_ev, fill=LIGHT_RULE)
@@ -706,14 +714,14 @@ def main():
     if wires:
         d.text((axis_x1 - d.textlength(wires, font=f_ev), y), wires,
                font=f_ev, fill=GRAY)
-    y += 11
+    y += 12
     d.line([(MX, y), (W - MX, y)], fill=INK, width=1)
     y += 5
 
     # ---- heroes ----
     polys = load_land()
     col_w, gap = 322, 15
-    art_h = 56
+    art_h = 52
     hero_bottom = y
     for i, s in enumerate(main_stories):
         x = MX + i * (col_w + gap)
@@ -730,43 +738,48 @@ def main():
         d.rectangle([x, y, x + col_w, y + art_h], outline=INK, width=1)
         yy = y + art_h + 4
         kick = f"{s['region']} · {HERO_TOPIC.get(s['n'], 'NEWS')}"
-        f_kick = font(F_SANS_B, 10)
+        f_kick = font(F_SANS_B, 11)
         kw = d.textlength(kick, font=f_kick) + 12
-        d.rectangle([x, yy, x + kw, yy + 15], fill=col)
-        d.text((x + 6, yy + 2), kick, font=f_kick, fill=WHITE)
+        d.rectangle([x, yy, x + kw, yy + 17], fill=col)
+        d.text((x + 6, yy + 3), kick, font=f_kick, fill=WHITE)
         bx = x + kw + 5
-        d.ellipse([bx, yy, bx + 15, yy + 15], fill=INK)
+        d.ellipse([bx, yy, bx + 17, yy + 17], fill=INK)
         num = str(s["n"])
         nw = d.textlength(num, font=font(F_SANS_B, 10))
-        d.text((bx + 7 - nw / 2, yy + 2), num, font=font(F_SANS_B, 10),
+        d.text((bx + 7 - nw / 2, yy + 3), num, font=font(F_SANS_B, 10),
                fill=WHITE)
-        d.text((bx + 20, yy + 1), s["place"], font=font(F_SANS_B, 11),
+        d.text((bx + 20, yy + 2), s["place"], font=font(F_SANS_B, 11),
                fill=INK)
         yy += 20
-        f_hl = font(F_DISP_B, 21)
-        hl = wrap(d, s["headline"], f_hl, col_w)
+        f_hl = None
+        hl = None
+        for _sz in (26, 24, 22):
+            f_hl = font(F_DISP_B, _sz)
+            hl = wrap(d, s["headline"], f_hl, col_w)
+            if len(hl) <= 2:
+                break
         assert len(hl) <= 2, f"hero headline {len(hl)} lines: {s['n']}"
-        yy = draw_lines(d, hl, x, yy, f_hl, INK, 21)
+        yy = draw_lines(d, hl, x, yy, f_hl, INK, _sz)
         yy += 2
-        f_body = font(F_SERIF, 11)
+        f_body = font(F_SERIF, 13)
         bl = wrap(d, s["body"], f_body, col_w)
         bl = trunc_lines(bl, 2, col_w, d, f_body)
-        yy = draw_lines(d, bl, x, yy, f_body, (40, 40, 40), 12)
+        yy = draw_lines(d, bl, x, yy, f_body, (40, 40, 40), 15)
         yy += 3
         badge, bcol = status_badge(s)
-        f_src = font(F_SANS_B, 9)
+        f_src = font(F_SANS_B, 10)
         d.text((x, yy), s["source"], font=f_src, fill=GRAY)
         bw = d.textlength(badge, font=f_src)
         d.rectangle([x + col_w - bw - 10, yy - 1,
-                     x + col_w, yy + 11], fill=bcol)
+                     x + col_w, yy + 12], fill=bcol)
         d.text((x + col_w - bw - 5, yy + 1), badge, font=f_src, fill=WHITE)
-        yy += 11
+        yy += 12
         hero_bottom = max(hero_bottom, yy)
     y = hero_bottom + 6
 
     # ---- map strip: real vector land + pins, legend at right ----
     # (the label chip overlaps the map's top-left corner: no extra row)
-    map_h = 56
+    map_h = 64
     map_x, map_w = MX, 640
     d.rectangle([map_x, y, map_x + map_w, y + map_h], fill=MAP_SEA)
     for ring in polys:
@@ -821,14 +834,14 @@ def main():
     y += map_h + 5
 
     # ---- cards: 5 cols x N rows, each with a mini scene strip ----
-    d.text((MX, y), "MORE OF THE DAY", font=font(F_SANS_B, 11), fill=INK)
+    d.text((MX, y), "MORE OF THE DAY", font=font(F_SANS_B, 12), fill=INK)
     d.text((W - MX - d.textlength("EVERY PICTURE DATED, EVERY STORY SOURCED",
                                   font=font(F_SANS_B, 9)), y + 1),
            "EVERY PICTURE DATED, EVERY STORY SOURCED",
            font=font(F_SANS_B, 9), fill=GRAY)
     y += 14
     ccol_w, cgap = 192, 8
-    card_h = 70
+    card_h = 76
     cols = 5
     for i, s in enumerate(medium):
         col_i, row_i = i % cols, i // cols
@@ -836,28 +849,30 @@ def main():
         ry = y + row_i * (card_h + 4)
         col = REGION_COLORS[s["region"]]
         d.line([(x, ry), (x + ccol_w, ry)], fill=col, width=2)
-        mini_scene(d, x, ry + 2, ccol_w, 18, scene_for(s), 200 + s["n"])
-        d.rectangle([x, ry + 2, x + ccol_w, ry + 20], outline=INK, width=1)
+        mini_scene(d, x, ry + 2, ccol_w, 20, scene_for(s), 200 + s["n"])
+        d.rectangle([x, ry + 2, x + ccol_w, ry + 22], outline=INK, width=1)
         # number chip on the strip
         d.ellipse([x + 3, ry + 4, x + 16, ry + 17], fill=INK)
         num = str(s["n"])
         nw = d.textlength(num, font=font(F_SANS_B, 9))
         d.text((x + 10 - nw / 2, ry + 5), num, font=font(F_SANS_B, 9),
                fill=WHITE)
-        yy = ry + 23
-        f_ch = font(F_SANS_B, 11)
-        hl = wrap(d, s["headline"], f_ch, ccol_w)
-        if len(hl) > 2:
-            f_ch = font(F_SANS_B, 10)
+        yy = ry + 24
+        f_ch = None
+        hl = None
+        for _sz in (13, 12, 11):
+            f_ch = font(F_SANS_B, _sz)
             hl = wrap(d, s["headline"], f_ch, ccol_w)
+            if len(hl) <= 2:
+                break
         assert len(hl) <= 2, f"card headline {len(hl)} lines: {s['n']}"
-        yy = draw_lines(d, hl[:2], x, yy, f_ch, INK, 12)
-        f_cb = font(F_SANS, 10)
+        yy = draw_lines(d, hl[:2], x, yy, f_ch, INK, _sz + 1)
+        f_cb = font(F_SANS, 11)
         bl = wrap(d, s.get("body", ""), f_cb, ccol_w)
         bl = trunc_lines(bl, 1, ccol_w, d, f_cb)
         if bl:
-            yy = draw_lines(d, bl, x, yy + 1, f_cb, (40, 40, 40), 11)
-        d.text((x, ry + 60), s["source"], font=font(F_SANS_B, 8),
+            yy = draw_lines(d, bl, x, yy + 1, f_cb, (40, 40, 40), 12)
+        d.text((x, ry + 66), s["source"], font=font(F_SANS_B, 9),
                fill=GRAY)
     rows = (len(medium) + cols - 1) // cols
     y += rows * (card_h + 4) - 4 + 6
@@ -876,23 +891,23 @@ def main():
         d.rectangle([x, ry, x + ecol_w, ry + esc_h], outline=INK, width=1)
         cap = f"{s['n']} · {s['place']} — " + (s.get("headline") or
                                                s.get("text") or "")
-        f_cap = font(F_SANS_B, 10)
+        f_cap = font(F_SANS_B, 11)
         cl = wrap(d, cap, f_cap, ecol_w)
         cl = trunc_lines(cl, 1, ecol_w, d, f_cap)
-        draw_lines(d, cl, x, ry + esc_h + 3, f_cap, INK, 11)
-    y += 2 * row_h - 15 + 6
+        draw_lines(d, cl, x, ry + esc_h + 3, f_cap, INK, 12)
+    y += 2 * row_h + 6
 
     # ---- ALSO list: 2 cols x N rows, one line per story ----
     d.text((MX, y), f"ALSO ON {date_str.upper()}",
            font=font(F_SANS_B, 12), fill=INK)
     y += 13
     acol_w = 490
-    f_an = font(F_SANS_B, 9)
-    f_at = font(F_SANS, 9)
+    f_an = font(F_SANS_B, 11)
+    f_at = font(F_SANS, 11)
     for i, s in enumerate(also):
         col_i, row_i = i % 2, i // 2
         x = MX + col_i * (acol_w + 16)
-        ry = y + row_i * 10
+        ry = y + row_i * 15
         head = f"{s['n']} · {s['place']} — "
         hw = d.textlength(head, font=f_an)
         d.text((x, ry), head, font=f_an, fill=(31, 58, 95))
@@ -905,27 +920,27 @@ def main():
                     else first[:-1]
             first = (first + " …").strip()
         d.text((x + hw, ry), first, font=f_at, fill=INK)
-    y += ((len(also) + 1) // 2) * 10 + 4
+    y += ((len(also) + 1) // 2) * 15 + 4
 
     # ---- footer: DATE CHECK ----
     d.line([(MX, y), (W - MX, y)], fill=INK, width=2)
     y += 5
-    f_dc = font(F_SANS_B, 11)
+    f_dc = font(F_SANS_B, 12)
     d.text((MX, y), "DATE CHECK  ", font=f_dc, fill=RED)
     dw = d.textlength("DATE CHECK  ", font=f_dc)
-    f_dct = font(F_SERIF, 10)
+    f_dct = font(F_SERIF, 11)
     decl = wrap(d, data.get("datecheck", ""), f_dct, CW - dw)
     yy = y
     for ln in decl:
         d.text((MX + dw, yy), ln, font=f_dct, fill=INK)
-        yy += 11
+        yy += 13
     y = yy + 1
     left = "LEFT OUT:  " + "  •  ".join(data.get("excluded", []))
-    f_lo = font(F_SANS, 9)
+    f_lo = font(F_SANS, 10)
     ll = wrap(d, left, f_lo, CW)
     for ln in ll:
         d.text((MX, y), ln, font=f_lo, fill=GRAY)
-        y += 10
+        y += 12
     y += 1
     seen, srcs = [], []
     for s in all_stories:
@@ -934,14 +949,14 @@ def main():
             if p and p not in seen:
                 seen.append(p)
                 srcs.append(p)
-    f_src2 = font(F_SANS, 9)
+    f_src2 = font(F_SANS, 10)
     sl = wrap(d, "Sources: " + " · ".join(srcs), f_src2, CW)
     for ln in sl:
         d.text((MX, y), ln, font=f_src2, fill=GRAY)
-        y += 10
+        y += 12
     foot = (f"{date_str.upper()}  ·  ONE PAGE, ONE DAY")
     fw = d.textlength(foot, font=font(F_SANS, 8))
-    d.text(((W - fw) / 2, y + 1), foot, font=font(F_SANS, 8), fill=GRAY)
+    d.text(((W - fw) / 2, y + 1), foot, font=font(F_SANS, 9), fill=GRAY)
     y += 10
     print(f"final y={y} (canvas {H})  stories={n_total} "
           f"medium={len(medium)} also={len(also)} timeline={len(timeline)}")
