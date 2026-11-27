@@ -23,8 +23,8 @@ adjudicated in the poster's DATE CHECK box.
 |---|---|
 | `render_v3.py` | The renderer. Python + Pillow, written from scratch. Reads `stories.json` and a Natural Earth land GeoJSON, writes `entry.png`. |
 | `land-110m.geojson` | Natural Earth 110m land polygons (local copy, so rendering needs no network). |
-| `stories.json` | The 37 verified stories (3 main + 10 medium + 24 also), 8 scenes, 6 numbers, ticker, DATE CHECK, exclusions. |
-| `entry.png` | The rendered page (1024 × 1024, 268,043 bytes). |
+| `stories.json` | The 37 verified stories (3 main + 10 medium + 24 also), 13 scenes, 6 numbers, DATE CHECK, exclusions. |
+| `entry.png` | The rendered page (1024 × 1024, 256,793 bytes). |
 | `main.py` | Grading entry point. Standard library only: validates `entry.png` (PNG signature + IHDR, exactly 1024 × 1024, at most 1 MiB) and copies it to `$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output/entry.png`). Exit 0 on success, 1 on any failure. |
 | `VERIFICATION_1126.md` | Per-story source list, verification method, render SHA, and the sandboxed grading rehearsal. |
 
@@ -36,8 +36,8 @@ python3 render_v3.py stories.json entry_v3.png
 
 No timestamps are embedded, so two runs on the same input produce
 identical bytes. Verified: two consecutive runs give SHA-256
-`3f3eddfd839a8f12a27a4f6bc8c3e7a513452c0975ff9646d943af1a0571cd12`
-(final y=1016 of 1024, 268,043 bytes).
+`4aa28893a3b31e1852d74809344d894329b6fe79f82e8833d37a2e2d9c3948c2`
+(final y=1015 of 1024, 256,793 bytes).
 
 ## Check the entry
 

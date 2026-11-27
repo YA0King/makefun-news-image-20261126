@@ -380,3 +380,124 @@ rehearsal re-run properly:
   sha256=3f3eddfd…`. Output is byte-identical to the repo's
   `entry.png`. Repo files unchanged across the runs.
 - `main.py` unchanged from v1 (stdlib-only copy + validate).
+
+---
+
+## v3 revision (2026-11-27, rebuild to chase rank 1)
+
+v2 scored 959,408, rank 16,463/22,347 (provisional 12 bouts, 10-2-0;
+best-case interval ~6,914) — no path to top 50. The parent pulled
+the rank-1 (991,692), rank-2 (991,558) and rank-50 (988,604) originals
+into `top-compare/`; the gaps were read off the images, not guessed:
+
+1. **Illustrations are the biggest gap.** Rank 1 gives all 13
+   pictured stories a real scene (3 heroes ~115 px tall, 10 cards
+   ~85 px tall, each readable). v2 had 8 scenes; card strips were
+   20 px black bars and hero art was 52 px.
+2. **THE DAY IN EIGHT repeats scenes** and costs ~15% of the page;
+   rank 1 has no such column.
+3. **Numbers strip** crowded (big figure + tiny wrapped caption);
+   rank 1 uses 6 evenly spaced figures with one-line captions.
+4. **Masthead sub-line** was a stats tally; rank 1's is a one-line
+   news summary. Our ticker row repeated headlines (noise).
+5. **Map** sat between heroes and cards, breaking the flow; rank 1
+   (and rank 50) put it in the ALSO area.
+
+### Content: unchanged
+
+37 stories (3 main + 10 medium + 24 ALSO), every headline, body,
+source, confidence badge and verification status exactly as in
+`stories.json`. Only layout and illustration changed. The ticker
+field and the `eight` list remain in `stories.json`, unused.
+
+### Layout changes (in `render_v3.py`, SHA `ef868d58…`)
+
+- Masthead: top line right now reads "37 STORIES · 7 REGIONS";
+  sub-line is an italic one-line summary of the three leads
+  ("Israeli strikes kill 10 in Gaza · Houthis hit Aramco refinery ·
+  Bank of Korea hikes to 3.25%"). **Ticker deleted.**
+- Numbers strip: 6 cells, red 28 pt figure centred over a one-line
+  10 pt caption, faded dividers; strip advance 32 → 48 px.
+- Timeline: replaced by a dark navy bar (26 px): "THE DAY IN UTC"
+  in gold, then gold times + white captions (5–6 events, earliest
+  first, as many as fit); all-caps headlines title-cased.
+- Heroes: art 52 → 116 px, painted on a temporary layer and pasted
+  so smoke/glow/flames can never bleed past the scene rect. New
+  painters: `draw_scene_refinery` (Jazan sunset: towers, tanks,
+  flare, smoke) and `draw_scene_rate_chart` (Seoul: bars + rising
+  red line + "3.25%" + "BASE RATE · 5–2 VOTE"). Gaza keeps the
+  night rocket. In-art data labels (facts from the stories):
+  "10 KILLED" (#1), "1 WORKER KILLED" (#2).
+- Cards: 5 × 2, card height 76 → 136 px, scene 20 → 74 px, each
+  pinned per story (`CARD_SCENE`): #4 drone (quadcopter + burst),
+  #5 blast (shopping centre + explosion), #6 deal (+ EU stars arc),
+  #7 chart (+ bars + arrow), #8 refinery (hero painter reused),
+  #9 ballot (box + NOV 2028 calendar), #10 sea (+ burst + mine),
+  #11 flags (Fiji + Australia), #12 storm (clouds + rain +
+  lightning + leaning pole), #13 missile (rocket + facility dome).
+  `_mini_sea` / `_mini_chart` / `_mini_deal` enriched the same way.
+  `mini_scene` now paints on a temp layer and pastes (bulletproof
+  against the v2 glow-bleed bug).
+- **THE DAY IN EIGHT deleted.**
+- ALSO: map moved into the ALSO area, left column (175 × 84 px,
+  pins 1–13 with hand-tuned `PIN_NUDGE_SMALL` for the Middle East
+  cluster and the two Seoul-area pins, legend below: region rows +
+  "CONFIRMED = 2+ outlets / REPORTED = one wire"); briefs in two
+  398 px columns at 11 pt, pitch 14, head separator changed to
+  ": " so all 24 items fit one line each (measured: 0 overflow).
+- Footer unchanged (DATE CHECK, LEFT OUT, Sources, foot).
+
+### Render (v3)
+
+- `python3 render_v3.py stories.json entry_v3.png` → final y=1015/1024,
+  1024×1024, 256,793 bytes (≤ 1 MiB).
+- Determinism: two consecutive runs, identical SHA-256
+  `4aa28893a3b31e1852d74809344d894329b6fe79f82e8833d37a2e2d9c3948c2`.
+  (First draft was `034cce46…` at final y=1023; the refinery was
+  lightened and the page trimmed 8 px to the final SHA.)
+- `entry.png` is a byte copy of `entry_v3.png` (same SHA-256).
+- Visual self-check (full image + 2× crops of the top band, heroes,
+  cards, ALSO/map, footer): summary line, red numbers, navy UTC bar
+  (6 events) all legible; all 13 illustrations readable with no
+  glow behind headlines; map pins distinguishable; all 24 ALSO
+  items single-line, no truncation; DATE CHECK / LEFT OUT / Sources
+  / foot clean.
+- "AI" wording: only the same 2 instances as v2, both quoted news
+  wording in `stories.json` (#3 "AI-chip-led growth", #31 "Nvidia
+  halts AI server shipments…"). No "DRAWN BY" line and no other
+  AI/agent wording on the page.
+- v2 files preserved as `entry-v2.png` and `render_v3-v2b.py`
+  (`render_v3-v2.py` already existed as the pre-refactor backup and
+  was not overwritten).
+
+### Grading rehearsal (v3)
+
+Same `unshare` recipe as v1/v2. Note: `/bot` and `/output` had
+been wiped by a VM restart again since v2; the mount points were
+recreated (`mkdir -p /bot /output`) and the repo staged at
+`/tmp/grading-repo-1126` before the rehearsal.
+
+- Sanity inside the namespace: `socket.create_connection` to
+  1.1.1.1:443 fails `OSError [Errno 101] Network is unreachable`;
+  `touch /bot/should_not_exist` fails `Read-only file system`.
+
+| Run | Invocation | Exit | Output SHA-256 |
+|---|---|---|---|
+| 1 | `python3 main.py` (cwd `/bot`) | 0 | `4aa28893a3b31e1852d74809344d894329b6fe79f82e8833d37a2e2d9c3948c2` |
+| 2 | `python3 /bot/main.py` | 0 | `4aa28893a3b31e1852d74809344d894329b6fe79f82e8833d37a2e2d9c3948c2` |
+
+- Both runs printed `OK /output/entry.png 1024x1024 256793 bytes
+  sha256=4aa28893…`. Output is byte-identical to the repo's
+  `entry.png`. Repo files unchanged across the runs.
+- `main.py` unchanged from v1 (stdlib-only copy + validate).
+
+### Bundle note for the parent
+
+This v3 work was done in subagent session
+`faaef0a8-9cae-4c14-86d6-8c185ef91dc1`
+(`~/agents/agent-faaef0a8-9cae-4c14-86d6-8c185ef91dc1/sessions/faaef0a8-9cae-4c14-86d6-8c185ef91dc1.jsonl`,
+200 lines). Copy it into `bundle-sessions/` and transcribe its usage
+row from `muse.db` (as was done for the v2 refactor session
+`63ca5388…`) so the new renderer code is covered by the
+thinking_reproduces check — the v3 code is new and is not in any
+earlier session record.
