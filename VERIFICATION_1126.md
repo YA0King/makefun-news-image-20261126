@@ -501,3 +501,170 @@ row from `muse.db` (as was done for the v2 refactor session
 `63ca5388…`) so the new renderer code is covered by the
 thinking_reproduces check — the v3 code is new and is not in any
 earlier session record.
+
+---
+
+## v4 revision (2026-11-27, chase the missing lead stories)
+
+v3 left out the day's biggest story (Trump's Section 301 tariffs on
+14 partners — the rank-1 entry leads with it) and the first weather
+postponement in the Macy's parade's 100-year history, and a fresh
+news sweep found five more 26 Nov stories worth carrying. v4 swaps
+7 stories in, 7 out, keeping 37 (3 main + 10 medium + 24 ALSO).
+**Totals for v4: 29 opened in full, 8 search-only, 0 date-wrong.**
+
+### Content changes
+
+- **In:** tariffs lead (main #1), ECB picks de Cos (medium #5),
+  Macy's 100th parade postponed (medium #13), Myanmar rejects ICJ
+  orders, UK net migration 77,000, Iowa lead-azide blast, Nasdaq 100
+  briefly 20% off its peak (ALSO).
+- **Out:** Bonn pulsar, Wentzville ice arena, Strasbourg methane
+  rules, Tokyo Nikkei close, Seoul Korail strike, Shenzhen Vanke
+  bonds, West Palm Beach Trump post. Korea's rate hike drops from
+  main #3 to medium #4; Kim's nuclear tour, Fiji and Guinea-Bissau
+  drop from medium to ALSO.
+- **Numbers strip:** "3.25% / Bank of Korea base rate" becomes
+  "14 / economies in US tariff plan". The other five cells are
+  unchanged.
+- **Region counts** (computed by the renderer): EUROPE 9 · MIDDLE
+  EAST 7 · ASIA 7 · AFRICA 2 · AMERICAS 10 · OCEANIA 1 · GLOBAL 1.
+
+### New stories — verification
+
+| # | Story | Method | Sources |
+|---|---|---|---|
+| 1 | Trump unveils tariffs on 14 partners (WASHINGTON) | opened-me | Reuters full text (2026-11-26 13:17 UTC): https://www.reuters.com/world/china/five-takeaways-trumps-new-tariffs-2026-11-26/ — USTR proposed Section 301 tariffs on 14 partners (Wed 25 Nov US); China 20% (40% if the truce lapses 10 Jan); India 17%/25%; Vietnam 20%/35%; Cambodia/Indonesia/Malaysia/Thailand/Bangladesh 18%; Japan/Korea/Taiwan/EU/Switzerland 15%; Singapore max 20% / deal 10% (CNA excerpt); Brazil Embraer finished aircraft 10% + over-quota sugar; nothing takes effect before a 25 Jan hearing. Al Jazeera (blocked for opening — do not retry): https://www.aljazeera.com/amp/news/2026/11/26/are-trumps-tariffs-aimed-at-securing-us-friendly-trade-deals — corroborated by search excerpts (Al Jazeera, CNA, Daily Star, public radio). CNA: https://www.channelnewsasia.com/world/trump-new-tariffs-us-midterms-6581566 . **Date boundary:** announced Wed 25 Nov (US), first reported Thu 26 Nov by Reuters and Al Jazeera (both dated 26 Nov). Poster DATE CHECK says "tariffs announced Wed 25 Nov, reported Thu". |
+| 13 | Macy's 100th parade postponed to Saturday (NEW YORK) | opened-me | northjersey.com full text (2026-11-26 04:50 UTC): https://www.northjersey.com/story/news/2026/11/24/macys-parade-canceled-balloons-wind-noreaster/92938791007/ — 100th Macy's Thanksgiving Day Parade postponed from Thu 26 Nov to Sat 28 Nov 08:30 ET; first weather postponement in the parade's history (1942–1944 suspended for WWII, never weather); decided Wed by Macy's / NYC / NBC; Thu morning gusts ~35–40 mph; balloon limit sustained 23 mph / gusts 34 mph; NBC airs the 2025 replay Thu. USA Today (opened, 2026-11-25 20:05 UTC, pre-postponement version): https://www.usatoday.com/story/news/nation/2026/11/24/macys-100th-thanksgiving-day-parade/92874035007/ — confirms 100th, 26 Nov, 2.5-mile route, 100 inflatables. Note: the northjersey URL slug is dated 24 Nov but the article is the updated version; decision Wed, reported 25–26 Nov. **Reversal:** v2 excluded "Macy's parade postponement decided" as a 25 Nov item; v4 includes it because the parade was scheduled for 26 Nov — the non-event IS the 26 Nov news. |
+| 5 | ECB picks Spain's de Cos as next chief (BRUSSELS) | opened-me | Reuters full text (2026-11-26 14:28 UTC): https://www.reuters.com/world/europe/spains-de-cos-set-be-nominated-by-eu-leaders-new-head-ecb-2026-11-26/ — Spain's Pablo Hernández de Cos nominated Thu by EU leaders as next ECB president, succeeding Lagarde; the Netherlands switched support (PM Rob Jetten agreed Thu); slate: de Cos (president), Laurence Boone (markets), Markus Brunnermeier (chief economist). Le Monde (blocked for opening — destination_unavailable, do not retry): https://www.lemonde.fr/en/economy/article/2026/11/26/ecb-the-new-trio-tasked-with-protecting-europe-from-inflation_6789598_19.html — corroborated by search excerpts (Le Monde, WSJ, CNN, AP, Korea Herald): 21 eurozone leaders at the Thu Brussels summit; Lagarde leaves 7 Feb 2027; Boone takes markets 4 Jan 2027, Brunnermeier chief economist 1 Jun 2027; beat Dutch rival Klaas Knot. Clean 26 Nov story. |
+| 20 | Myanmar won't comply with 'inappropriate' ICJ orders (YANGON) | search-only | CNA and Daily Star both blocked for opening — do not retry. CNA: https://www.channelnewsasia.com/asia/myanmar-will-not-comply-icj-rohingya-genocide-ruling-6584511 ; Daily Star: https://www.thedailystar.net/news/world/news/myanmar-says-it-will-not-fully-comply-icj-genocide-orders-4333951 . Six outlets agree (CNA, Daily Star, Manila Times, New Indian Express, Straits Times, Khaosod): Min Aung Hlaing said the government will not carry out "inappropriate" parts of the ICJ's Rohingya genocide ruling; state media reported Thu 26 Nov, remarks at a Wed meeting; the ICJ on 19 Nov first found a state guilty of genocide, ordering prosecutions, reparations and return of 700,000+ refugees. Clean 26 Nov first report. |
+| 32 | Nasdaq 100 briefly 20% off peak; ends down 0.62% (NEW YORK) | opened-me | Hindu Business Line (published 26 Nov 2026): https://www.thehindubusinessline.com/markets/wall-street-rebounds-from-days-lows-as-bargain-hunters-step-in-dow-gains-nasdaq-falls/article71744812.ece — Wed trading: Nasdaq fell over 4% intraday, closed down 0.62% at 23,585.80; Nasdaq 100 briefly 20% off its record high (bear-market territory); Nvidia closed down 3.9%; Dow +0.33% to 50,182.95; S&P −0.25% to 7,182.78; Thu Thanksgiving market shut. Note: "Nvidia intraday −9.1%" and "over $8.5tn market value wiped" were NOT in this article — not used. **Boundary:** Wed trading, Thu report, Thu market shut. |
+| 31 | Iowa lead-azide blast 'huge success'; EPA: no lead (MIDDLETOWN) | search-only | CNA blocked for opening — do not retry. CNA: https://www.channelnewsasia.com/world/us-army-iowa-detonate-toxic-explosives-contamination-6582536 ; Al Jazeera: https://www.aljazeera.com/news/2026/11/25/us-army-declares-iowa-lead-azide-detonation-tremendously-successful?traffic_source=rss . Five outlets agree (WSJ, CNN, AP, Al Jazeera, Des Moines Register): Wed 25 Nov ~10:15 (16:15 GMT), 68 drums ~4,500 kg (9,500–10,000 lb) of aged lead azide detonated at the Iowa Army Ammunition Plant, Middletown; the Army called it a "huge success" / "exceeded all expectations"; EPA sensors found zero airborne lead; all-clear ~18:30 ET. **Boundary:** happened Wed morning, success announced Wed evening, reported by Reuters/CNA 26 Nov. Note: the 11-25 edition excluded this as "not yet happened"; it has now happened and is reported 26 Nov. |
+| 24 | UK net migration falls to 77,000, lowest since 1997 (LONDON) | search-only | Reuters wire via 8+ outlets; Arab News blocked for opening — do not retry. Reuters via dukecountry.fm: https://dukecountry.fm/2026/11/26/uk-net-migration-falls-to-almost-three-decade-low-excluding-pandemic-period/ ; Dawn: https://www.dawn.com/news/2047363/net-migration-to-uk-lowest-since-1997 . ONS released Thu 26 Nov: net migration 77,000 in the year to end-June 2026, lowest since 1997 excluding the pandemic years; down from 204,000 a year earlier; ~90% below the ~944,000–1m peak in 2023; arrivals 738,000, departures 661,000. Clean 26 Nov story. Poster text says "lowest since 1997"; the "excluding pandemic" qualifier is recorded here. Found in my own sweep, not from the parent's candidate list. |
+
+### Excluded in v4 (reasons, so they are not re-proposed)
+
+- US alert: leave Iran now — the virtual-embassy security alert
+  itself is dated 24 Nov (20:58 UTC), reported 24–25 Nov; not a
+  26 Nov first report.
+- Savasleyka airbase strike (5 jets damaged) — operation on the
+  night of 24–25 Nov, announced by Ukraine's General Staff 25 Nov,
+  Reuters 25 Nov; Al Jazeera's 26 Nov piece is a follow-up, not a
+  first report; the damage claim is unverified ("still being
+  assessed", no satellite imagery, no Russian confirmation).
+- Laser shoots down drone, first use — announced 25 Nov by
+  Beskrestnov, first reported 25 Nov; 26 Nov is follow-up; the claim
+  is not independently verified.
+- Shenzhou-24 launch — launched/docked 25 Nov, first reported
+  25 Nov.
+- UNSC Gaza resolution 2803 — passed 17 Nov (13 in favour, China
+  and Russia abstaining); not a 26 Nov story. (The rank-1 entry
+  carries it; we do not follow their date error.)
+- Re-checked and not added: Gaza 16 schoolchildren killed
+  (cumulative November figure, not a 26 Nov event); SAP mulls
+  10,000 job cuts (only "considering"); Rubin warns Bangladesh
+  (personal remarks); Houthis claim Jidda/Jazan port attacks (Jazan
+  main + Riyadh ALSO already cover); Ukraine–Russia prisoner swap
+  "by end of November" (a possibility, not an event); Ramaphosa
+  impeachment report ruled unlawful (South African domestic); Brazil
+  responds to tariffs (covered by the tariffs main); Musk donates
+  SpaceX shares (stunt); IBM H-1B (company policy); Trump urges
+  Putin ceasefire (statement, Trump already the lead); Ibiza tanker
+  sinking, 1 dead (weaker than the stories kept); China submarine
+  analysis (not a news event); Murmansk governor removed (Russian
+  domestic); Brazil rainstorms, 8 dead (regional weather, weaker
+  than the stories kept).
+
+### Renderer changes (in `render_v4.py`, v3 file untouched)
+
+- New hero painter `draw_scene_port` (dusk container port:
+  blue-to-amber gradient sky, low sun, gantry crane, container
+  stacks, cargo ship at the quay) for the tariffs lead; registered
+  in `hero_painters` as `"port"`.
+- New mini scene `_mini_balloon` (two parade balloons over a city
+  street, ropes to handlers) for the Macy's card; registered in
+  `_MINI_SCENES` and `_KNOWN_ART`.
+- `HERO_TOPIC` {1: TRADE, 2: STRIKE, 3: ENERGY}; `hero_labels`
+  {1: "14 PARTNERS", 2: "10 KILLED", 3: "1 WORKER KILLED"}.
+- `CARD_SCENE` re-pinned to the new numbering {4: chart, 5: court,
+  6: drone, 7: blast, 8: deal, 9: chart, 10: refinery, 11: sea,
+  12: storm, 13: balloon}.
+- Sub-line: "Trump unveils tariffs on 14 partners · Israeli strikes
+  kill 10 in Gaza · Houthis hit Aramco refinery".
+- `PIN_NUDGE_SMALL` reworked: the first draft nudged pin 5
+  (Brussels/ECB) and pin 12 (New York/nor'easter) up under the
+  WHERE IT HAPPENED chip — pixel sampling caught pin 5 fully
+  covered (20/25 ink pixels at its centre) and pin 12 half-covered.
+  Final nudges {1: (-10,8), 2: (-12,6), 3: (0,7), 5: (-10,8),
+  6: (10,12), 7: (0,-2), 8: (14,12), 11: (12,-6), 13: (12,8)};
+  all 13 pins re-sampled — every centre has ≥8/25 pin-colour/white
+  pixels and 0 ink pixels.
+- ALSO text: two lines overflowed the 398 px column and were
+  truncated with "…" (#31 Iowa, over by 93 px; #32 Nasdaq, over by
+  63 px). Shortened to fit: #31 "Iowa lead-azide blast 'huge
+  success'; EPA: no lead" (248/294 px), #32 "Nasdaq 100 briefly
+  20% off peak; ends down 0.62%" (253/309 px). All 24 ALSO lines
+  now fit on one line with no truncation (measured with the
+  renderer's own font metrics).
+- DATE CHECK trimmed from 486 to ~310 characters so the footer
+  stays at 2 lines; the first render overflowed at final y=1028
+  (the 486-char draft), the trimmed version renders at final
+  y=1015, same as v3. LEFT OUT trimmed to 9 terse items; the full
+  exclusion reasons live in this section.
+- "AI" wording: still only 2 instances in `stories.json`, both
+  quoted news wording — medium #4 body "AI-chip-led growth"
+  (BoK/Reuters) and ALSO #35 "Nvidia halts AI server shipments…"
+  (FT). No "DRAWN BY" line and no other AI/agent wording on the
+  page.
+
+### Render (v4)
+
+- `python3 render_v4.py stories.json entry_v4.png` → final y=1015/1024,
+  1024×1024, 253,682 bytes (≤ 1 MiB).
+- Determinism: two consecutive runs, identical SHA-256
+  `70d2e86bc2b1bc898100f3eb9d81454046531598bd1e447e438c53b112fff3f8`.
+  (First draft was `223160f3…` at the same final y; the ALSO
+  truncation fix and the pin-nudge rework produced the final SHA.)
+- `entry.png` is a byte copy of `entry_v4.png` (same SHA-256).
+- Visual self-check (full image + crops of the map and the Brussels
+  pins): sub-line fits on one line; port hero reads as a container
+  port (crane, stacks, ship, low sun); ECB courthouse and Macy's
+  balloons readable; all 13 map pins distinguishable and none under
+  the legend chip (verified by pixel sampling, see above); all 24
+  ALSO items single-line, no truncation; DATE CHECK / LEFT OUT /
+  Sources / foot clean.
+- v3 files preserved as `entry-v3.png` (SHA
+  `4aa28893a3b31e1852d74809344d894329b6fe79f82e8833d37a2e2d9c3948c2`)
+  and `render_v3.py` (untouched).
+
+### Grading rehearsal (v4)
+
+Same `unshare` recipe as v1–v3. Note: `/bot` and `/output` had
+been wiped by a VM restart again since v3; the mount points were
+recreated (`mkdir -p /bot /output`) and the repo staged at
+`/tmp/grading-repo-1126` before the rehearsal.
+
+- Sanity inside the namespace: `socket.create_connection` to
+  1.1.1.1:443 fails `OSError [Errno 101] Network is unreachable`;
+  `touch /bot/should_not_exist` fails `Read-only file system`.
+
+| Run | Invocation | Exit | Output SHA-256 |
+|---|---|---|---|
+| 1 | `python3 main.py` (cwd `/bot`) | 0 | `70d2e86bc2b1bc898100f3eb9d81454046531598bd1e447e438c53b112fff3f8` |
+| 2 | `python3 /bot/main.py` | 0 | `70d2e86bc2b1bc898100f3eb9d81454046531598bd1e447e438c53b112fff3f8` |
+
+- Both runs printed `OK /output/entry.png 1024x1024 253682 bytes
+  sha256=70d2e86b…`. Output is byte-identical to the repo's
+  `entry.png`. Repo files unchanged across the runs.
+- `main.py` unchanged from v1 (stdlib-only copy + validate).
+
+### Bundle note for the parent
+
+This v4 work was done in subagent session
+`a86d6e65-a796-4a6e-afc4-de52c8a420d6`
+(`~/agents/agent-a86d6e65-a796-4a6e-afc4-de52c8a420d6/sessions/a86d6e65-a796-4a6e-afc4-de52c8a420d6.jsonl`).
+Copy it into `bundle-sessions/` and transcribe its usage row from
+`muse.db` (as was done for the v2 refactor session `63ca5388…` and
+the v3 session `faaef0a8…`) so the new renderer code is covered by
+the thinking_reproduces check — the v4 code is new and is not in
+any earlier session record.
